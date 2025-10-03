@@ -6,15 +6,57 @@ public class House {
     double mortgageRate; //Stores the annual mortgage
 
     //create our constructor(s)
+    public House(String adress, double price) {
+        this.address = adress;
+        this.price = price;
+        this.downPayment = 0.0;
+        this.mortgageRate = 0.0;
+    }
 
-
+    public House(String address, double price, double downPayment, double mortgageRate) {
+        this.address = address;
+        this.price = price;
+        this.downPayment = downPayment;
+        this.mortgageRate = mortgageRate;
+    }
     //create our getters and setters
+    public String getAddress() {
+        return address;
+    }//end getAddress
 
+    public double getPrice() {
+        return price;
+    }//end getPrice
+
+    public double getDownPayment() {
+        return downPayment;
+    }//end getDownPayment
+
+    public double getMortgageRate() {
+        return mortgageRate;
+    }//end getMortgageRate
 
     //create the display method
+    private void setAddress(String address) {
+        this.address = address;
+    }//end setAddress
 
+    private void setPrice(double price) {
+        this.price = price;
+    }//end setPrice
+
+    private void setDownPayment(double downPayment) {
+        this.downPayment = downPayment;
+    }//end setDownPayment
+
+    private void setMortgageRate(double mortgageRate) {
+        this.mortgageRate = mortgageRate;
+    }//end setMortgageRate
 
     //create the "helper" methods
-
+    double principal = price - downPayment;
+    double monthlyRate = mortgageRate/100/12;
+    double monthlyPayment = (principal * monthlyRate)/(1-(1+monthlyRate)^(360));
+    double totalCost = (monthlyPayment * 360) + downPayment;
 
 }// ends our house class
