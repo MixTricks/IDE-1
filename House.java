@@ -1,4 +1,4 @@
-public class House {
+public class House extends MortgageManagement {
     //create our instance vars
     String address; //stores the address of the house
     double price; //Stores the estimated or actual price of house
@@ -6,8 +6,8 @@ public class House {
     double mortgageRate; //Stores the annual mortgage
 
     //create our constructor(s)
-    public House(String adress, double price) {
-        this.address = adress;
+    public House(String address, double price) {
+        this.address = address;
         this.price = price;
         this.downPayment = 0.0;
         this.mortgageRate = 0.0;
@@ -53,10 +53,44 @@ public class House {
         this.mortgageRate = mortgageRate;
     }//end setMortgageRate
 
+
     //create the "helper" methods
-    double principal = price - downPayment;
-    double monthlyRate = mortgageRate/100/12;
-    double monthlyPayment = (principal * monthlyRate)/(1-(1+monthlyRate)^(360));
-    double totalCost = (monthlyPayment * 360) + downPayment;
+    public void calculateMortgagePayment() {
+        double principal = price - downPayment;
+        double monthlyRate = mortgageRate/100/12;
+        double monthlyPayment = (principal * monthlyRate)/(1-(1+monthlyRate)^(360));
+    }
+
+    public void calculateTotalCosts(double monthlyPayment) {
+        double totalCost = (monthlyPayment * 360) + downPayment;
+    }
+
+    //display the house
+    public void displayHouse() {
+        if (downPayment == 0.0) {
+            System.out.println("Address: " + address);
+            System.out.println("Price: " + price);
+            System.out.println("Down Payment: N/A");
+            System.out.println("Mortgage Rate: N/A");
+            System.out.println("Monthly Mortgage Payment: N/A");
+            System.out.println("Total Cost of House (including interest): N/A");
+        } else if (mortgageRate == 0.0) {
+            System.out.println("Address: " + address);
+            System.out.println("Price: " + price);
+            System.out.println("Down Payment: N/A");
+            System.out.println("Mortgage Rate: N/A");
+            System.out.println("Monthly Mortgage Payment: N/A");
+            System.out.println("Total Cost of House (including interest): N/A");
+        } else {
+            System.out.println("Address: " + address);
+            System.out.println("Price: " + price);
+            System.out.println("Down payment: " + downPayment);
+            System.out.println("Mortgage rate: " + mortgageRate);
+            System.out.println("Monthly Mortgage Payment: " + calculateMortgagePayment);
+            System.out.println("Total Cost of House (including interest): " + calculateTotalCosts);
+        }
+    }
+
+
 
 }// ends our house class
