@@ -58,7 +58,7 @@ public class House extends MortgageManagement {
     public void calculateMortgagePayment() {
         double principal = price - downPayment;
         double monthlyRate = mortgageRate/100/12;
-        double monthlyPayment = (principal * monthlyRate)/(1-(1+monthlyRate)^(360));
+        double monthlyPayment = (principal * monthlyRate) / (1 - (1 + monthlyRate) ^ (360));
     }
 
     public void calculateTotalCosts(double monthlyPayment) {
