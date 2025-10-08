@@ -1,4 +1,4 @@
-public class House extends MortgageManagement {
+public class House {
     //create our instance vars
     String address; //stores the address of the house
     double price; //Stores the estimated or actual price of house
@@ -54,15 +54,29 @@ public class House extends MortgageManagement {
     }//end setMortgageRate
 
 
-    //create the "helper" methods
-    public void calculateMortgagePayment() {
-        double principal = price - downPayment;
-        double monthlyRate = mortgageRate/100/12;
-        double monthlyPayment = (principal * monthlyRate) / (1 - (1 + monthlyRate) ^ (360));
+    //create the "helper" methods. Took a picture for this instead of finding it out on my own.
+    public double calculateMortgagePayment() { //Calculates the total mortgage payment
+        double mortgagePayment;
+        double principal;
+        double monthlyRate;
+
+        principal = price - downPayment;
+        monthlyRate = mortgageRate/100/12;
+        mortgagePayment = (principal * monthlyRate) / (1.0 - Math.pow((1 + monthlyRate),-360.0));
+
+        return mortgagePayment;
     }
 
-    public void calculateTotalCosts(double monthlyPayment) {
-        double totalCost = (monthlyPayment * 360) + downPayment;
+    public double calculateTotalCost() { //calculates the total cost
+        double totalCost;
+        double monthlyPayment;
+
+        monthlyPayment = calculateMortgagePayment();
+
+        totalCost = (monthlyPayment * 360) + downPayment;
+
+        return totalCost;
+        //Figured this one out on my own BUT did use the photo you allowed us to take to clean this one up fully.
     }
 
     //display the house
@@ -86,11 +100,8 @@ public class House extends MortgageManagement {
             System.out.println("Price: " + price);
             System.out.println("Down payment: " + downPayment);
             System.out.println("Mortgage rate: " + mortgageRate);
-            System.out.println("Monthly Mortgage Payment: " + calculateMortgagePayment);
-            System.out.println("Total Cost of House (including interest): " + calculateTotalCosts);
+            System.out.println("Monthly Mortgage Payment: " + calculateMortgagePayment());
+            System.out.println("Total Cost of House (including interest): " + calculateTotalCost());
         }
     }
-
-
-
 }// ends our house class

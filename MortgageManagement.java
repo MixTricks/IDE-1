@@ -3,7 +3,8 @@ import java.util.Scanner;
 public class MortgageManagement {
     public static void main(String[] args) {
         ArrayList<House> house = new ArrayList<>();
-        Scanner sc = new Scanner(System.in);
+
+        Scanner scanner = new Scanner(System.in);
         while (true) {
             System.out.println("\nReal Estate Listings Management System");
             System.out.println("1. Add Property with Address and Price");
@@ -28,12 +29,25 @@ public class MortgageManagement {
                     break;
                 case 2:
                     //code for adding property with full details.
+                    System.out.print("Enter house Address: ");
+                    address = scanner.nextLine();
+                    System.out.print("Enter house price: ");
+                    price = scanner.nextDouble();
+                    scanner.nextLine();
+                    System.out.print("Enter Down Payment: ");
+                    double downPayment = scanner.nextDouble();
+                    scanner.nextLine();
+                    System.out.print("Enter the mortgage rate: ");
+                    double mortgageRate = scanner.nextDouble();
+                    House fullHouse = new House(address, price, downPayment, mortgageRate);
+                    house.add(fullHouse);
+                    System.out.println("Property with all details added.");
                     break;
                 case 3:
-                    //code for displaying all houses.
+                    //code for displaying all houses. For loop
                     break;
                 case 4:
-                    //code for updating house details
+                    //code for updating house details. Week7 has what I need
                     break;
                 case 5:
                     //exit the program
